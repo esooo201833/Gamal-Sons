@@ -659,7 +659,7 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
       const response = await backendFetch('/api/admin/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username: username.trim(), password: password.trim() }),
       })
       const body = await readJson(response)
       if (!response.ok) throw new Error(messageFrom(response, body))
@@ -803,7 +803,7 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
                       </div>
                       <form className="admin-fields-card" onSubmit={saveAccountSettings}>
                         <div className="admin-settings-grid">
-                          <label>اسم المستخدم الجديد<input autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} minLength={3} maxLength={120} required /></label>
+                          <label>اسم المستخدم الجديد<input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} dir="ltr" value={username} onChange={(event) => setUsername(event.target.value)} minLength={3} maxLength={120} required /></label>
                           <label>كلمة المرور الحالية<input autoComplete="current-password" type="password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} maxLength={200} required /></label>
                           <label>كلمة المرور الجديدة<input autoComplete="new-password" type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} minLength={8} maxLength={200} required /></label>
                           <label>تأكيد كلمة المرور الجديدة<input autoComplete="new-password" type="password" value={confirmNewPassword} onChange={(event) => setConfirmNewPassword(event.target.value)} minLength={8} maxLength={200} required /></label>
@@ -1090,8 +1090,8 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
                   <h1 id="admin-title">مرحبًا بعودتك</h1>
                   <p className="admin-login-description">سجّل الدخول للوصول إلى إعدادات ومحتوى مكتب أولاد جمال.</p>
                   <form className="admin-login-form" onSubmit={login}>
-                    <label>اسم الدخول<input autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} placeholder="اسم المستخدم" required /></label>
-                    <label>كلمة المرور<span className="admin-password-field"><input autoComplete="current-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="أدخل كلمة المرور" required /><button type="button" onClick={() => setShowPassword((value) => !value)}>{showPassword ? 'إخفاء' : 'إظهار'}</button></span></label>
+                    <label>اسم الدخول<input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} dir="ltr" value={username} onChange={(event) => setUsername(event.target.value)} placeholder="اسم المستخدم" required /></label>
+                    <label>كلمة المرور<span className="admin-password-field"><input autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} dir="ltr" type={showPassword ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="أدخل كلمة المرور" required /><button type="button" onClick={() => setShowPassword((value) => !value)}>{showPassword ? 'إخفاء' : 'إظهار'}</button></span></label>
                     {error && <div className="admin-alert" role="alert">{error}</div>}
                     <button className="admin-login-submit" type="submit" disabled={checkingSession}>
                       {checkingSession ? 'جارٍ التحقق…' : 'دخول لوحة الإدارة'}
