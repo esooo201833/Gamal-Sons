@@ -79,6 +79,11 @@ function App() {
   const [activeSubcategory, setActiveSubcategory] = useState<ProductSubcategory | 'all'>('all')
   const [visibleCatalogCount, setVisibleCatalogCount] = useState(60)
   const [productDetails, setProductDetails] = useState<Record<string, any>>({})
+  const [colorTick, setColorTick] = useState(0)
+  useEffect(() => {
+    const timer = setInterval(() => setColorTick((tick) => tick + 1), 2600)
+    return () => clearInterval(timer)
+  }, [])
   useEffect(() => {
     if (route.page !== 'product' || Object.keys(productDetails).length) return
     fetch('/product-details.json').then((r) => r.json()).then(setProductDetails).catch(() => {})
@@ -505,12 +510,15 @@ function App() {
               {filteredProducts.length === 0 && <p className="catalog-empty">{t('emptyCategoryModels')}</p>}
               {filteredProducts.slice(0, visibleCatalogCount).map((product) => {
                 const index = products.findIndex((item) => item.id === product.id)
+                const codeBase = (product.modelCode ?? '').split('-')[0]
+                const colorSiblings = codeBase ? products.filter((item) => item.category === product.category && (item.modelCode ?? '').split('-')[0] === codeBase) : [product]
+                const shownProduct = colorSiblings.length > 1 ? colorSiblings[colorTick % colorSiblings.length] : product
                 const name = productName(product)
                 const isAdded = inquiry[product.id] !== undefined
                 return (
                   <article className="product-card" key={product.id}>
                     <a className="product-image-wrap" href={`/product/${encodeURIComponent(product.id)}`} onClick={(e) => { e.preventDefault(); navigate(`/product/${encodeURIComponent(product.id)}`) }}>
-                      <img src={product.image} alt={t('productAlt', { name: productInquiryLabel(product, index) })} width={product.width} height={product.height} loading="lazy" />
+                      <img key={shownProduct.id} className="product-card-rotating" src={shownProduct.image} alt={t('productAlt', { name: productInquiryLabel(product, index) })} width={product.width} height={product.height} loading="lazy" />
                     </a>
                     <div className="product-info">
                       <div><h3>{name}</h3><p className="product-kicker">{product.modelCode ? `${t('modelCodePrefix')}: ${product.modelCode}` : t('unverifiedImageLabel', { number: String(index + 1).padStart(2, '0') })}</p></div>
@@ -722,6 +730,9 @@ function App() {
             <div className="inquiry-items">
               {selectedModels.map((product) => {
                 const index = products.findIndex((item) => item.id === product.id)
+                const codeBase = (product.modelCode ?? '').split('-')[0]
+                const colorSiblings = codeBase ? products.filter((item) => item.category === product.category && (item.modelCode ?? '').split('-')[0] === codeBase) : [product]
+                const shownProduct = colorSiblings.length > 1 ? colorSiblings[colorTick % colorSiblings.length] : product
                 const name = productInquiryLabel(product, index)
                 const quantity = inquiry[product.id]
                 return <article className="inquiry-item" key={product.id}>
