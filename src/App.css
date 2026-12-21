@@ -515,3 +515,9 @@
 .brand img, .footer-brand img { border-radius: 50%; object-fit: cover; }
 
 .home-brand-mark img { object-fit: contain; padding: 4%; }
+
+/* Logo: square with rounded corners */
+.home-brand-mark { border-radius: 36px; }
+.home-brand-mark::after { border-radius: 28px; }
+.home-brand-mark img { border-radius: 36px; }
+.brand img, .footer-brand img { border-radius: 12px; }
