@@ -136,9 +136,10 @@
 .product-info h3 { margin: 0; color: var(--black); font-size: 14px; font-weight: 500; }
 .add-button, .icon-button, .remove-button { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--border); color: var(--black); background: transparent; cursor: pointer; transition: color .18s ease, background .18s ease, border-color .18s ease; }
 .add-button:hover, .add-button.is-added { border-color: var(--gold); color: var(--black); background: var(--gold); transform: rotate(4deg); }
-.product-cta { width: 100%; min-height: 40px; padding-inline: 10px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 0; color: #fff; background: #25d366; font: inherit; font-size: 11px; text-align: start; text-decoration: none; cursor: pointer; transition: background .18s ease; }
+.product-cta { width: 100%; min-height: 40px; padding-inline: 10px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 0; border-top: 1px solid rgb(201 163 95 / 45%); color: var(--ivory); background: var(--black); font: inherit; font-size: 11px; text-align: start; text-decoration: none; cursor: pointer; transition: background .18s ease, color .18s ease; }
 .product-cta span { flex: 1; }
-.product-cta:hover { color: #fff; background: #1ebe5d; }
+.product-cta svg:first-child { color: #25d366; }
+.product-cta:hover { color: var(--gold-light); background: #211e19; }
 .process-section { position: relative; background: linear-gradient(180deg, #f7f4ed, #f0eadf); }
 .section-heading { margin-block-end: 47px; }
 .centered-heading { text-align: center; }
