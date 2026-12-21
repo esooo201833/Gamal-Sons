@@ -525,3 +525,5 @@
 .home-brand-mark { border: 0; background: transparent; box-shadow: none; }
 .home-brand-mark::after { display: none; }
 .home-brand-mark img { border-radius: 0; padding: 0; filter: drop-shadow(0 22px 34px rgb(40 31 16 / 25%)); }
+
+.home-brand-mark img { filter: drop-shadow(0 30px 28px rgb(30 24 14 / 38%)) drop-shadow(0 8px 10px rgb(30 24 14 / 22%)); }
