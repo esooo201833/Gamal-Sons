@@ -213,3 +213,10 @@
 .admin-product-tools input { min-height: 40px; padding-inline: 12px; border: 1px solid var(--border); background: #fff; font: inherit; }
 .admin-product-tools span { color: var(--muted); font-size: 12px; }
 .admin-load-more { margin-block: 14px; }
+
+.admin-bulk-select-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-delete-selected { min-height: 40px; padding-inline: 14px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #b3543f; color: #fff; background: #a44a36; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.admin-delete-selected:disabled { opacity: .45; cursor: not-allowed; }
+.admin-product-select { display: grid; place-items: center; padding-inline: 4px; cursor: pointer; }
+.admin-product-select input { width: 20px; height: 20px; accent-color: #12110f; cursor: pointer; }
+.admin-product-row.is-selected { outline: 2px solid #c9a35f; outline-offset: -2px; background: #f7f0df; }

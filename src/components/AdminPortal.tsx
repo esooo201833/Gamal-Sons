@@ -135,6 +135,7 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
   const [copySearch, setCopySearch] = useState('')
   const [productSearch, setProductSearch] = useState('')
   const [visibleProductCount, setVisibleProductCount] = useState(60)
+  const [selectedProductIds, setSelectedProductIds] = useState<Set<string>>(new Set())
   const [saving, setSaving] = useState(false)
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
@@ -540,6 +541,25 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
     }))
   }
 
+  const toggleProductSelection = (id: string) => {
+    setSelectedProductIds((current) => {
+      const next = new Set(current)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  const removeSelectedProducts = () => {
+    if (selectedProductIds.size === 0) return
+    if (!window.confirm(`حذف ${selectedProductIds.size} موديل محدد؟ لن يظهر الحذف للزوار إلا بعد الضغط على «حفظ التعديلات».`)) return
+    setDraft((current) => ({
+      ...current,
+      products: current.products.filter((product) => !selectedProductIds.has(product.id)),
+    }))
+    setSelectedProductIds(new Set())
+  }
+
   const addReviewVideo = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const videoUrl = newReviewVideoUrl.trim()
@@ -930,10 +950,16 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
                       <div className="admin-product-tools">
                         <label>بحث بكود الموديل<input value={productSearch} onChange={(event) => { setProductSearch(event.target.value); setVisibleProductCount(60) }} placeholder="اكتب الكود أو اللون…" /></label>
                         <span>عرض {Math.min(visibleProductCount, draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).length)} من {draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).length} موديل</span>
+                        <div className="admin-bulk-select-actions">
+                          <button className="admin-add-product" type="button" onClick={() => setSelectedProductIds(new Set(draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).slice(0, visibleProductCount).map((product) => product.id)))}>تحديد الكل</button>
+                          <button className="admin-add-product" type="button" onClick={() => setSelectedProductIds(new Set())} disabled={selectedProductIds.size === 0}>إلغاء التحديد</button>
+                          <button className="admin-delete-selected" type="button" onClick={removeSelectedProducts} disabled={selectedProductIds.size === 0}><Trash2 size={15} /> حذف المحدد ({selectedProductIds.size})</button>
+                        </div>
                       </div>
                       <div className="admin-product-list">
                         {draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).slice(0, visibleProductCount).map((product, index) => (
-                          <article className="admin-product-row" key={product.id}>
+                          <article className={`admin-product-row${selectedProductIds.has(product.id) ? ' is-selected' : ''}`} key={product.id}>
+                            <label className="admin-product-select"><input type="checkbox" checked={selectedProductIds.has(product.id)} onChange={() => toggleProductSelection(product.id)} aria-label={`تحديد الموديل ${product.modelCode ?? index + 1}`} /></label>
                             <div className="admin-product-photo">
                               <img src={product.image} alt="" loading="lazy" decoding="async" />
                               <label className="admin-photo-replace" title="استبدال الصورة">
