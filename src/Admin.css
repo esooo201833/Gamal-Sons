@@ -220,3 +220,17 @@
 .admin-product-select { display: grid; place-items: center; padding-inline: 4px; cursor: pointer; }
 .admin-product-select input { width: 20px; height: 20px; accent-color: #12110f; cursor: pointer; }
 .admin-product-row.is-selected { outline: 2px solid #c9a35f; outline-offset: -2px; background: #f7f0df; }
+
+/* Bulk-select checkbox column */
+.admin-product-row { grid-template-columns: 28px 51px minmax(200px, 1fr) minmax(95px, auto) 34px; }
+.admin-product-row.is-selected { background: #2c2618; }
+@media (max-width: 900px) {
+  .admin-product-row { grid-template-columns: 26px 48px minmax(130px, 1fr) 32px; }
+}
+@media (max-width: 640px) {
+  .admin-product-row { grid-template-columns: 24px 43px minmax(0, 1fr) 30px; gap: 7px; }
+  .admin-product-select { padding-inline: 0; }
+  .admin-product-select input { width: 18px; height: 18px; }
+  .admin-bulk-select-actions { width: 100%; }
+  .admin-bulk-select-actions button { flex: 1 1 auto; justify-content: center; }
+}
