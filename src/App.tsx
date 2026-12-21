@@ -508,7 +508,10 @@ function App() {
             </motion.div>
             <div className="product-grid">
               {filteredProducts.length === 0 && <p className="catalog-empty">{t('emptyCategoryModels')}</p>}
-              {filteredProducts.slice(0, visibleCatalogCount).map((product) => {
+              {filteredProducts.filter((product, i, arr) => {
+                const base = (product.modelCode ?? '').split('-')[0]
+                return !base || arr.findIndex((item) => item.category === product.category && item.subcategory === product.subcategory && (item.modelCode ?? '').split('-')[0] === base) === i
+              }).slice(0, visibleCatalogCount).map((product) => {
                 const index = products.findIndex((item) => item.id === product.id)
                 const codeBase = (product.modelCode ?? '').split('-')[0]
                 const colorSiblings = codeBase ? products.filter((item) => item.category === product.category && (item.modelCode ?? '').split('-')[0] === codeBase) : [product]
