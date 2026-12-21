@@ -85,7 +85,7 @@ function App() {
     return () => clearInterval(timer)
   }, [])
   useEffect(() => {
-    if (route.page !== 'product' || Object.keys(productDetails).length) return
+    if ((route.page !== 'product' && route.page !== 'category') || Object.keys(productDetails).length) return
     fetch('/product-details.json').then((r) => r.json()).then(setProductDetails).catch(() => {})
   }, [route.page])
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -139,7 +139,7 @@ function App() {
   const cleanTitle = (title?: string | null) =>
     (title ?? '').replace(/GAMAL SONS FOR ABAYA/gi, '').replace(/GS-[A-Za-z0-9-]+/g, '').replace(/\s{2,}/g, ' ').trim()
   const productName = (product: (typeof products)[number]) =>
-    cleanTitle(product.title) || product.modelCode || t('codeNeedsReview')
+    cleanTitle(product.title) || cleanTitle(productDetails[product.image]?.title) || product.modelCode || t('codeNeedsReview')
   const productInquiryLabel = (product: (typeof products)[number], index: number) =>
     product.modelCode
       ? `${t('modelCodePrefix')}: ${product.modelCode}`
