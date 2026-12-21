@@ -243,3 +243,7 @@
   .admin-product-fields { grid-template-columns: 1fr 1fr; }
   .admin-product-fields label:first-child { grid-column: 1 / -1; }
 }
+
+.admin-password-field { display: flex; gap: 8px; }
+.admin-password-field input { flex: 1; }
+.admin-password-field button { padding-inline: 14px; border: 1px solid rgb(201 163 95 / 45%); color: var(--gold-light); background: transparent; font: inherit; font-size: 12px; cursor: pointer; }

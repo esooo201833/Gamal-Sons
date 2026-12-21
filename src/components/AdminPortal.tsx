@@ -128,6 +128,7 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
   const [checkingSession, setCheckingSession] = useState(false)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [tab, setTab] = useState<AdminTab>('overview')
   const [draft, setDraft] = useState<SiteContent>(() => structuredClone(siteContent))
@@ -1090,7 +1091,7 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
                   <p className="admin-login-description">سجّل الدخول للوصول إلى إعدادات ومحتوى مكتب أولاد جمال.</p>
                   <form className="admin-login-form" onSubmit={login}>
                     <label>اسم الدخول<input autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} placeholder="اسم المستخدم" required /></label>
-                    <label>كلمة المرور<input autoComplete="current-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="أدخل كلمة المرور" required /></label>
+                    <label>كلمة المرور<span className="admin-password-field"><input autoComplete="current-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="أدخل كلمة المرور" required /><button type="button" onClick={() => setShowPassword((value) => !value)}>{showPassword ? 'إخفاء' : 'إظهار'}</button></span></label>
                     {error && <div className="admin-alert" role="alert">{error}</div>}
                     <button className="admin-login-submit" type="submit" disabled={checkingSession}>
                       {checkingSession ? 'جارٍ التحقق…' : 'دخول لوحة الإدارة'}
