@@ -499,7 +499,7 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
       })
 
       if (productRows.length === 0) throw new Error('لم يتم العثور على منتجات لاستيرادها.')
-      if (productRows.length > 500) throw new Error('يمكن استيراد 500 موديل كحد أقصى في المرة الواحدة.')
+      if (productRows.length > 15000) throw new Error('يمكن استيراد 15000 موديل كحد أقصى في المرة الواحدة.')
 
       const importedProducts: Product[] = []
       for (let offset = 0; offset < productRows.length; offset += 8) {

@@ -368,7 +368,7 @@ function validateContent(value: unknown): JsonRecord {
     categories.set(raw.id, subcategoryIds)
   }
 
-  if (value.products.length > 500) throw new RequestError(400, 'لا يمكن أن يزيد الكتالوج عن 500 موديل.')
+  if (value.products.length > 15000) throw new RequestError(400, 'لا يمكن أن يزيد الكتالوج عن 15000 موديل.')
   const productIds = new Set<string>()
   for (const [index, raw] of value.products.entries()) {
     if (!isRecord(raw) || typeof raw.id !== 'string' ||
