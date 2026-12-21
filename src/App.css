@@ -433,3 +433,53 @@
   [dir='rtl'] .collection-intro :is(h1, h2), [dir='rtl'] .catalog-heading :is(h1, h2), [dir='rtl'] .section-heading h2, [dir='rtl'] .contact-heading :is(h1, h2) { font-size: 33px; }
   .product-grid { gap: 26px 14px; }
 }
+
+/* Design polish — same black / gold / ivory palette */
+.nav-whatsapp { border-color: rgb(201 163 95 / 55%); color: var(--gold-light); background: transparent; }
+.nav-whatsapp svg { color: #25d366; }
+.nav-whatsapp:hover { border-color: var(--gold); color: var(--gold-light); background: rgb(201 163 95 / 10%); }
+.category-whatsapp-link { border-color: var(--black); color: var(--ivory); background: var(--black); box-shadow: 0 8px 20px rgb(18 17 15 / 16%); }
+.category-whatsapp-link svg { color: #25d366; }
+.category-whatsapp-link:hover { border-color: var(--gold); color: var(--gold-light); background: #211e19; }
+.contact-card-whatsapp, .contact-card-primary { border-color: rgb(201 163 95 / 55%); color: var(--ivory); background: linear-gradient(125deg, #211e19, var(--black)); }
+.contact-card-whatsapp:hover { border-color: var(--gold); color: var(--ivory); background: linear-gradient(125deg, #2a251d, #171512); }
+.contact-card-whatsapp .contact-icon, .contact-card-whatsapp:hover .contact-icon { color: #25d366; background: rgb(201 163 95 / 14%); }
+.contact-card-whatsapp .contact-card-copy strong { color: var(--gold-light); }
+.contact-card-whatsapp .contact-card-copy small { color: #d8d0c2; }
+.button-whatsapp { border-color: rgb(201 163 95 / 55%); color: var(--ivory); background: var(--black); box-shadow: 0 8px 22px rgb(0 0 0 / 28%); }
+.button-whatsapp svg { color: #25d366; }
+.button-whatsapp:hover { border-color: var(--gold); color: var(--gold-light); background: #211e19; box-shadow: 0 12px 26px rgb(0 0 0 / 34%); }
+.footer-column .footer-whatsapp-link { color: #d5d0c7; }
+.footer-column .footer-whatsapp-link svg { color: #25d366; }
+.footer-column .footer-whatsapp-link:hover { color: var(--gold-light); }
+.social-rail-link { border-color: rgb(201 163 95 / 28%); background: rgb(247 244 237 / 88%); backdrop-filter: blur(8px); }
+.social-rail-link:hover, .social-rail-link:focus-visible { border-color: var(--gold); background: var(--white); }
+.catalog-section { background: linear-gradient(180deg, #fff, #fbf8f1); }
+.product-card { border-color: #eee5d5; background: #fff; box-shadow: 0 4px 14px rgb(38 30 17 / 4%); }
+.product-card:hover { border-color: #d9c49a; box-shadow: 0 18px 38px rgb(38 30 17 / 11%); }
+.product-image-wrap { background: radial-gradient(ellipse at 50% 42%, #fff 0%, #f8f4ec 72%, #f1eadd 100%); }
+.product-kicker { color: #7d7263; font-size: 10px; }
+.product-info h3 { font-size: 15px; font-weight: 600; }
+.add-button { border-color: #d9cdb6; background: #fbf8f1; }
+.product-cta { min-height: 42px; font-size: 12px; font-weight: 600; }
+.category-chip { font-size: 12px; }
+.subcategory-chip { min-height: 34px; padding-inline: 13px; font-size: 11px; }
+.subcategory-chip[aria-pressed='true'] { border-color: var(--black); color: var(--gold-light); background: var(--black); }
+.subcategory-chip[aria-pressed='true'] span { color: var(--gold); }
+.category-directory-card { background: linear-gradient(160deg, #fff, #fbf7ee); }
+.category-directory-card h3 { font-size: 22px; }
+.category-directory-card p { font-size: 12px; }
+.hero-description { font-size: 16px; }
+.intro-side p, .section-description, .contact-heading > p { font-size: 14px; }
+.footer-column a { font-size: 12px; }
+.footer-brand-block > p { font-size: 12px; color: #bdb5a7; }
+.footer-bottom { font-size: 10px; color: #b8af9f; }
+@media (max-width: 900px) {
+  .primary-nav .mobile-contact-link { border-color: rgb(201 163 95 / 55%); color: var(--gold-light); background: transparent; }
+  .primary-nav .mobile-contact-link svg { color: #25d366; }
+  .primary-nav .mobile-contact-link:hover { color: var(--gold-light); background: rgb(201 163 95 / 10%); }
+}
+@media (max-width: 640px) {
+  .product-cta { min-height: 36px; font-size: 11px; }
+  .product-info h3 { font-size: 13px; }
+}
