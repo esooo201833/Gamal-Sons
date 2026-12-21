@@ -28,8 +28,8 @@ import './App.css'
 type TranslationKey = keyof typeof staticTranslations.en
 type Translate = (key: TranslationKey, values?: Record<string, string | number>) => string
 type Inquiry = Record<string, number>
-type PageName = 'home' | 'about' | 'catalog' | 'category' | 'latest' | 'reviews' | 'contact' | 'product' | 'not-found'
-type PageRoute = { page: PageName; categoryId?: ProductCategory; productId?: string }
+type PageName = 'home' | 'about' | 'catalog' | 'category' | 'latest' | 'reviews' | 'contact' | 'not-found'
+type PageRoute = { page: PageName; categoryId?: ProductCategory }
 
 function resolvePageRoute(pathname: string): PageRoute {
   const path = pathname.replace(/\/+$/, '') || '/'
@@ -39,10 +39,6 @@ function resolvePageRoute(pathname: string): PageRoute {
   if (path === '/latest') return { page: 'latest' }
   if (path === '/reviews') return { page: 'reviews' }
   if (path === '/contact') return { page: 'contact' }
-  if (path.startsWith('/product/')) {
-    try { return { page: 'product', productId: decodeURIComponent(path.slice('/product/'.length)) } }
-    catch { return { page: 'not-found' } }
-  }
   if (path.startsWith('/catalog/')) {
     try {
       return { page: 'category', categoryId: decodeURIComponent(path.slice('/catalog/'.length)) }
@@ -78,22 +74,12 @@ function App() {
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname)
   const [activeSubcategory, setActiveSubcategory] = useState<ProductSubcategory | 'all'>('all')
   const [visibleCatalogCount, setVisibleCatalogCount] = useState(60)
-  const [productDetails, setProductDetails] = useState<Record<string, any>>({})
-  const [colorTick, setColorTick] = useState(0)
-  useEffect(() => {
-    const timer = setInterval(() => setColorTick((tick) => tick + 1), 2600)
-    return () => clearInterval(timer)
-  }, [])
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const returnFocusRef = useRef<HTMLElement | null>(null)
   const shouldReduceMotion = useReducedMotion()
   const site = siteContent.site
   const products = siteContent.products
   const route = resolvePageRoute(currentPath)
-  useEffect(() => {
-    if ((route.page !== 'product' && route.page !== 'category') || Object.keys(productDetails).length) return
-    fetch('/product-details.json').then((r) => r.json()).then(setProductDetails).catch(() => {})
-  }, [route.page])
   const currentCategory = route.page === 'category'
     ? siteContent.categories.find((category) => category.id === route.categoryId)
     : undefined
@@ -136,10 +122,8 @@ function App() {
     })
     return `${site.whatsappUrl}?text=${encodeURIComponent(message)}`
   }
-  const cleanTitle = (title?: string | null) =>
-    (title ?? '').replace(/GAMAL SONS FOR ABAYA/gi, '').replace(/GS-[A-Za-z0-9-]+/g, '').replace(/\s{2,}/g, ' ').trim()
   const productName = (product: (typeof products)[number]) =>
-    cleanTitle(product.title) || cleanTitle(productDetails[product.image]?.title) || product.modelCode || t('codeNeedsReview')
+    product.modelCode ?? t('codeNeedsReview')
   const productInquiryLabel = (product: (typeof products)[number], index: number) =>
     product.modelCode
       ? `${t('modelCodePrefix')}: ${product.modelCode}`
@@ -508,23 +492,17 @@ function App() {
             </motion.div>
             <div className="product-grid">
               {filteredProducts.length === 0 && <p className="catalog-empty">{t('emptyCategoryModels')}</p>}
-              {filteredProducts.filter((product, i, arr) => {
-                const base = (product.modelCode ?? '').split('-')[0]
-                return !base || arr.findIndex((item) => item.category === product.category && item.subcategory === product.subcategory && (item.modelCode ?? '').split('-')[0] === base) === i
-              }).slice(0, visibleCatalogCount).map((product) => {
+              {filteredProducts.slice(0, visibleCatalogCount).map((product) => {
                 const index = products.findIndex((item) => item.id === product.id)
-                const codeBase = (product.modelCode ?? '').split('-')[0]
-                const colorSiblings = codeBase ? products.filter((item) => item.category === product.category && (item.modelCode ?? '').split('-')[0] === codeBase) : [product]
-                const shownProduct = colorSiblings.length > 1 ? colorSiblings[colorTick % colorSiblings.length] : product
                 const name = productName(product)
                 const isAdded = inquiry[product.id] !== undefined
                 return (
                   <article className="product-card" key={product.id}>
-                    <a className="product-image-wrap" href={`/product/${encodeURIComponent(product.id)}`} onClick={(e) => { e.preventDefault(); navigate(`/product/${encodeURIComponent(product.id)}`) }}>
-                      <img key={shownProduct.id} className="product-card-rotating" src={shownProduct.image} alt={t('productAlt', { name: productInquiryLabel(product, index) })} width={product.width} height={product.height} loading="lazy" />
-                    </a>
+                    <div className="product-image-wrap">
+                      <img src={product.image} alt={t('productAlt', { name: productInquiryLabel(product, index) })} width={product.width} height={product.height} loading="lazy" />
+                    </div>
                     <div className="product-info">
-                      <div><h3>{name}</h3><p className="product-kicker">{product.modelCode ? `${t('modelCodePrefix')}: ${product.modelCode}` : t('unverifiedImageLabel', { number: String(index + 1).padStart(2, '0') })}</p></div>
+                      <div><p className="product-kicker">{product.modelCode ? t('modelCodePrefix') : t('unverifiedImageLabel', { number: String(index + 1).padStart(2, '0') })}</p><h3>{name}</h3></div>
                       <button className={`add-button ${isAdded ? 'is-added' : ''}`} type="button" onClick={() => addProduct(product.id)} aria-label={`${isAdded ? t('added') : t('addInquiry')} — ${name}`} aria-pressed={isAdded}>
                         {isAdded ? <span aria-hidden="true">✓</span> : <Plus size={17} aria-hidden="true" />}
                       </button>
@@ -544,48 +522,6 @@ function App() {
           </div>
         </section>
         </>}
-
-        {route.page === 'product' && (() => {
-          const product = products.find((item) => item.id === route.productId)
-          if (!product) return <section className="page-section-pad"><div className="page-width"><p className="catalog-empty">{t('pageNotFoundTitle')}</p></div></section>
-          const index = products.findIndex((item) => item.id === product.id)
-          const detail = productDetails[product.image] ?? {}
-          const gallery: string[] = detail.gallery?.length ? detail.gallery : [product.image]
-          const codeBase = (product.modelCode ?? '').split('-')[0]
-          const siblings = products.filter((item) => item.category === product.category && (item.modelCode ?? '').split('-')[0] === codeBase && codeBase)
-          const category = siteContent.categories.find((c) => c.id === product.category)
-          const subcategory = category?.subcategories.find((c) => c.id === product.subcategory)
-          return (
-            <section className="product-page section-pad">
-              <div className="page-width">
-                <a className="text-link category-back-link" href={`/catalog/${product.category}`}>{category?.label[language]} <ArrowUpRight size={16} aria-hidden="true" /></a>
-                <div className="product-page-grid">
-                  <div className="product-gallery">
-                    <div className="product-gallery-main"><img src={gallery[0]} alt={productName(product)} /></div>
-                    {gallery.length > 1 && <div className="product-gallery-thumbs">{gallery.map((src: string) => <img key={src} src={src} alt="" loading="lazy" />)}</div>}
-                  </div>
-                  <div className="product-details">
-                    <p className="eyebrow eyebrow-dark"><span className="eyebrow-mark" />{subcategory?.label[language] ?? category?.label[language]}</p>
-                    <h1>{productName(product)}</h1>
-                    {product.modelCode && <p className="product-page-code">{t('modelCodePrefix')}: {product.modelCode}</p>}
-                    {detail.description && <p className="product-page-description">{detail.description}</p>}
-                    {detail.bullets?.length > 0 && <ul className="product-page-bullets">{detail.bullets.map((b: string) => <li key={b}>{b}</li>)}</ul>}
-                    {(detail.material || detail.fabric) && <p className="product-page-meta">{language === 'ar' ? 'الخامة' : 'Material'}: {[detail.material, detail.fabric].filter(Boolean).join(' / ')}</p>}
-                    {detail.sizes?.length > 0 && <div className="product-page-group"><h2>{language === 'ar' ? 'المقاسات' : 'Sizes'}</h2><div className="product-chips">{detail.sizes.map((size: string) => <span key={size}>{size}</span>)}</div></div>}
-                    {siblings.length > 1 && <div className="product-page-group"><h2>{language === 'ar' ? 'الألوان المتاحة' : 'Available colors'} ({siblings.length})</h2>
-                      <div className="product-color-grid">{siblings.map((item) => (
-                        <a key={item.id} href={`/product/${encodeURIComponent(item.id)}`} className={item.id === product.id ? 'is-current' : ''}>
-                          <img src={item.image} alt={item.modelCode ?? ''} loading="lazy" /><span>{item.modelCode}</span>
-                        </a>))}</div></div>}
-                    <a className="product-cta product-page-cta" href={productWhatsAppHref(product, index)} target="_blank" rel="noreferrer">
-                      <SiWhatsapp size={18} aria-hidden="true" /><span>{t('askModelWhatsApp')}</span><ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )
-        })()}
 
         {route.page === 'reviews' && <section className="reviews-section section-pad" id="reviews">
           <div className="page-width">
