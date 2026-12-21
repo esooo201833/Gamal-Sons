@@ -521,3 +521,7 @@
 .home-brand-mark::after { border-radius: 28px; }
 .home-brand-mark img { border-radius: 36px; }
 .brand img, .footer-brand img { border-radius: 12px; }
+
+.home-brand-mark { border: 0; background: transparent; box-shadow: none; }
+.home-brand-mark::after { display: none; }
+.home-brand-mark img { border-radius: 0; padding: 0; filter: drop-shadow(0 22px 34px rgb(40 31 16 / 25%)); }
