@@ -69,6 +69,7 @@ export type Product = {
   width: number
   height: number
   modelCode: string | null
+  title?: string | null
   modelCodeStatus: 'verified' | 'needs-review'
   category: ProductCategory
   subcategory?: ProductSubcategory | null
