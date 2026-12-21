@@ -133,6 +133,8 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
   const [draft, setDraft] = useState<SiteContent>(() => structuredClone(siteContent))
   const [language, setLanguage] = useState<Language>('ar')
   const [copySearch, setCopySearch] = useState('')
+  const [productSearch, setProductSearch] = useState('')
+  const [visibleProductCount, setVisibleProductCount] = useState(60)
   const [saving, setSaving] = useState(false)
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
@@ -925,11 +927,15 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
                         </div>
                       </form>
 
+                      <div className="admin-product-tools">
+                        <label>بحث بكود الموديل<input value={productSearch} onChange={(event) => { setProductSearch(event.target.value); setVisibleProductCount(60) }} placeholder="اكتب الكود أو اللون…" /></label>
+                        <span>عرض {Math.min(visibleProductCount, draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).length)} من {draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).length} موديل</span>
+                      </div>
                       <div className="admin-product-list">
-                        {draft.products.map((product, index) => (
+                        {draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).slice(0, visibleProductCount).map((product, index) => (
                           <article className="admin-product-row" key={product.id}>
                             <div className="admin-product-photo">
-                              <img src={product.image} alt="" />
+                              <img src={product.image} alt="" loading="lazy" decoding="async" />
                               <label className="admin-photo-replace" title="استبدال الصورة">
                                 <ImagePlus size={14} />
                                 <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => void handleProductImage(product.id, event)} />
@@ -946,6 +952,9 @@ export default function AdminPortal({ siteContent, onSaved }: Props) {
                         ))}
                         {draft.products.length === 0 && <p className="admin-empty">لا توجد موديلات. أضف موديلًا جديدًا من النموذج أعلاه.</p>}
                       </div>
+                      {draft.products.filter((product) => !productSearch.trim() || (product.modelCode ?? '').includes(productSearch.trim())).length > visibleProductCount && (
+                        <button className="admin-add-product admin-load-more" type="button" onClick={() => setVisibleProductCount((count) => count + 60)}>عرض 60 موديلًا آخر</button>
+                      )}
                     </div>
                   )}
 
