@@ -73,6 +73,7 @@ function App() {
   const [notice, setNotice] = useState('')
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname)
   const [activeSubcategory, setActiveSubcategory] = useState<ProductSubcategory | 'all'>('all')
+  const [visibleCatalogCount, setVisibleCatalogCount] = useState(60)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const returnFocusRef = useRef<HTMLElement | null>(null)
   const shouldReduceMotion = useReducedMotion()
@@ -491,7 +492,7 @@ function App() {
             </motion.div>
             <div className="product-grid">
               {filteredProducts.length === 0 && <p className="catalog-empty">{t('emptyCategoryModels')}</p>}
-              {filteredProducts.map((product) => {
+              {filteredProducts.slice(0, visibleCatalogCount).map((product) => {
                 const index = products.findIndex((item) => item.id === product.id)
                 const name = productName(product)
                 const isAdded = inquiry[product.id] !== undefined
@@ -513,6 +514,11 @@ function App() {
                 )
               })}
             </div>
+            {filteredProducts.length > visibleCatalogCount && (
+              <button className="button button-gold catalog-load-more" type="button" onClick={() => setVisibleCatalogCount((count) => count + 60)}>
+                {language === 'ar' ? `عرض المزيد (${filteredProducts.length - visibleCatalogCount} موديل متبقي)` : `Show more (${filteredProducts.length - visibleCatalogCount} models left)`}
+              </button>
+            )}
           </div>
         </section>
         </>}

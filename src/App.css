@@ -506,3 +506,5 @@
   .social-rail-link { width: 38px; height: 38px; }
   .social-rail-label { display: none; }
 }
+
+.catalog-load-more { margin: 34px auto 0; display: flex; }
