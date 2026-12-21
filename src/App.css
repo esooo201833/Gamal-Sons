@@ -483,3 +483,15 @@
   .product-cta { min-height: 36px; font-size: 11px; }
   .product-info h3 { font-size: 13px; }
 }
+
+/* WhatsApp buttons: ivory/beige site color, green logo only */
+.product-cta { border-top: 1px solid rgb(201 163 95 / 55%); color: var(--black); background: var(--ivory); }
+.product-cta:hover { color: #5c4718; background: #f0e7d6; }
+.category-whatsapp-link { border-color: rgb(201 163 95 / 65%); color: var(--black); background: var(--ivory); box-shadow: 0 8px 20px rgb(38 30 17 / 10%); }
+.category-whatsapp-link:hover { border-color: var(--gold); color: #5c4718; background: #f0e7d6; }
+.contact-card-whatsapp, .contact-card-primary { border-color: rgb(201 163 95 / 65%); color: var(--black); background: linear-gradient(125deg, #fbf8f1, var(--ivory)); }
+.contact-card-whatsapp:hover { border-color: var(--gold); color: var(--black); background: linear-gradient(125deg, #fff, #f0e7d6); }
+.contact-card-whatsapp .contact-card-copy strong { color: var(--black); }
+.contact-card-whatsapp .contact-card-copy small { color: var(--muted); }
+.button-whatsapp { border-color: rgb(201 163 95 / 65%); color: var(--black); background: var(--ivory); box-shadow: 0 8px 22px rgb(0 0 0 / 22%); }
+.button-whatsapp:hover { border-color: var(--gold); color: #5c4718; background: #f0e7d6; }
