@@ -234,3 +234,12 @@
   .admin-bulk-select-actions { width: 100%; }
   .admin-bulk-select-actions button { flex: 1 1 auto; justify-content: center; }
 }
+
+@media (max-width: 900px) {
+  .admin-upload-status { grid-column: 3; grid-row: 2; }
+  .admin-delete-product { grid-column: 4; grid-row: 1 / span 2; }
+}
+@media (max-width: 640px) {
+  .admin-product-fields { grid-template-columns: 1fr 1fr; }
+  .admin-product-fields label:first-child { grid-column: 1 / -1; }
+}
